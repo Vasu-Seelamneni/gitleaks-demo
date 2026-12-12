@@ -19,9 +19,10 @@ steps:
 - script: |
     mkdir -p "$(Build.ArtifactStagingDirectory)"
     "$(Agent.TempDirectory)/gitleaks" git . \
-      --redact=100 \
+      --config .gitleaks.toml \
+      --redact --verbose \
       --report-format json \
-      --report-path "$(Build.ArtifactStagingDirectory)/gitleaks-report.json"
+      --report-path "$(Build.ArtifactStagingDirectory)/gitleaks-report-1.json"
   workingDirectory: $(Build.SourcesDirectory)
   displayName: 'Run Gitleaks scan'
 
@@ -29,5 +30,5 @@ steps:
   displayName: 'Publish Gitleaks report'
   condition: succeededOrFailed()
   inputs:
-    targetPath: '$(Build.ArtifactStagingDirectory)/gitleaks-report.json'
+    targetPath: '$(Build.ArtifactStagingDirectory)/gitleaks-report-1.json'
     artifact: 'gitleaks-report'

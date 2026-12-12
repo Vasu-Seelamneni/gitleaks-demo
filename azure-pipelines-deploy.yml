@@ -44,6 +44,7 @@ stages:
     - script: |
         git checkout main
         $(Agent.TempDirectory)/gitleaks git . \
+          --log-opts="main"
           --config .gitleaks.toml \
           --redact --verbose \
           --report-format json \
